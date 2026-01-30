@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent
 THEME_DIR = BASE_DIR / "themes"
 
 #default fallback so theme is always defined
-theme = {"color": "", "reset": ""}
+theme = {"color": "", "reset": "","alternating": "", "color2": ""}
 
 # loads theme from json file
 def load_theme(folder: str, name: str) -> dict[str, str]:
@@ -96,19 +96,25 @@ def cprint(*args, sep: str = " ", end: str = "\n") -> None:
     for i, line in enumerate(lines):
         # center text then print colored
         line_center = line.center(terminal_width)
-        colored_line = f"{theme['color']}{line_center}{theme['reset']}"
+        
+        if (theme['alternating'] == 'Y') and (i % 2 == 1):
+            colored_line = f"{theme['color2']}{line_center}{theme['reset']}"
+        else:
+            colored_line = f"{theme['color']}{line_center}{theme['reset']}"
         if i < len(lines) - 1:
             print(colored_line)
         else:
             print(colored_line, end=end)
-
 
 def cinput(prompt: str = "") -> str:
     """Get input from the user in the center of the screen."""
     terminal_width = shutil.get_terminal_size().columns
     # center text then print colored
     prompt_center = prompt.center(terminal_width)
-    colored_prompt = f"{theme['color']}{prompt_center}{theme['reset']}"
+    if theme['alternating'] == 'Y':
+        colored_prompt = f"{theme['color2']}{prompt_center}{theme['reset']}"
+    else:
+        colored_prompt = f"{theme['color']}{prompt_center}{theme['reset']}"
     print(colored_prompt)
 
     # move cursor to the center for input
